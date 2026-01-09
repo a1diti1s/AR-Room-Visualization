@@ -3,7 +3,7 @@ class FurnitureItem {
   final String id;
   final String name;
   final String category;
-  final double price;
+  // final double price;
   final String description;
   final String imageUrl;
   final String modelUrl;
@@ -14,7 +14,7 @@ class FurnitureItem {
     required this.id,
     required this.name,
     required this.category,
-    required this.price,
+    // required this.price,
     required this.description,
     required this.imageUrl,
     required this.modelUrl,
@@ -27,7 +27,7 @@ class FurnitureItem {
       id: json['id'],
       name: json['name'],
       category: json['category'],
-      price: json['price'].toDouble(),
+      // price: json['price'].toDouble(),
       description: json['description'],
       imageUrl: json['imageUrl'],
       modelUrl: json['modelUrl'],
@@ -41,7 +41,7 @@ class FurnitureItem {
       'id': id,
       'name': name,
       'category': category,
-      'price': price,
+      // 'price': price,
       'description': description,
       'imageUrl': imageUrl,
       'modelUrl': modelUrl,

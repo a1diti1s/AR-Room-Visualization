@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../models/furniture_item.dart';
 import 'dart:async';
+import 'package:camera/camera.dart';
 
 class ARViewScreen extends StatefulWidget {
   final FurnitureItem furniture;
@@ -23,6 +24,9 @@ class _ARViewScreenState extends State<ARViewScreen> {
   bool _cameraPermissionGranted = false;
   bool _arPlaced = false;
 
+  CameraController? _cameraController;
+  List<CameraDescription>? _cameras;
+
   double _scale = 1.0;
   double _baseScale = 1.0;
   Offset _position = Offset.zero;
@@ -30,40 +34,52 @@ class _ARViewScreenState extends State<ARViewScreen> {
   @override
   void initState() {
     super.initState();
-    _requestCameraPermission();
+    _initCamera();
   }
 
-  Future<void> _requestCameraPermission() async {
-    try {
-      final status = await Permission.camera.request();
-      setState(() {
-        _cameraPermissionGranted = status.isGranted;
-        _isLoading = false;
-      });
+  Future<void> _initCamera() async {
+    final status = await Permission.camera.request();
 
-      if (_cameraPermissionGranted) {
-        _showInstructions();
-      }
-    } catch (e) {
+    if (!status.isGranted) {
       setState(() {
-        _errorMessage = 'Error requesting camera permission: $e';
+        _cameraPermissionGranted = false;
         _isLoading = false;
       });
+      return;
     }
+    _cameraPermissionGranted = true;
+
+    _cameras = await availableCameras();
+    _cameraController = CameraController(
+      _cameras!.first,
+      ResolutionPreset.high,
+      enableAudio: false,
+    );
+    await _cameraController!.initialize();
+
+    setState(() {
+      _isLoading = false;
+    });
+    _showInstructions();
   }
 
   void _showInstructions() {
     Future.delayed(const Duration(milliseconds: 500), () {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Tap to place • Drag to move • Pinch to scale'),
-            duration: Duration(seconds: 3),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Tap to place • Drag to move • Pinch to scale'),
+          duration: Duration(seconds: 3),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
     });
+  }
+
+  @override
+  void dispose() {
+    _cameraController?.dispose();
+    super.dispose();
   }
 
   @override
@@ -97,10 +113,20 @@ class _ARViewScreenState extends State<ARViewScreen> {
               ? _permissionUI()
               : Stack(
                   children: [
-                    _fakeCameraBackground(),
-                    CustomPaint(size: Size.infinite, painter: GridPainter()),
+                    /// 🔴 REAL CAMERA
+                    if (_cameraController != null &&
+                        _cameraController!.value.isInitialized)
+                      CameraPreview(_cameraController!)
+                    else
+                      const Center(child: CircularProgressIndicator()),
 
-                    /// ---------- FURNITURE ----------
+                    /// GRID
+                    CustomPaint(
+                      size: Size.infinite,
+                      painter: GridPainter(),
+                    ),
+
+                    /// FURNITURE
                     if (_arPlaced)
                       Positioned(
                         left: screenSize.width / 2 - 75 + _position.dx,
@@ -121,7 +147,7 @@ class _ARViewScreenState extends State<ARViewScreen> {
                         ),
                       ),
 
-                    /// ---------- TAP TO PLACE ----------
+                    /// TAP TO PLACE
                     if (!_arPlaced)
                       GestureDetector(
                         onTapDown: (details) {
@@ -161,22 +187,6 @@ class _ARViewScreenState extends State<ARViewScreen> {
                     _infoCard(),
                   ],
                 ),
-    );
-  }
-
-  Widget _fakeCameraBackground() {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Colors.grey.shade800, Colors.grey.shade900],
-        ),
-      ),
-      child: Center(
-        child: Icon(Icons.camera_alt,
-            size: 100, color: Colors.white.withOpacity(0.2)),
-      ),
     );
   }
 
@@ -223,14 +233,19 @@ class _ARViewScreenState extends State<ARViewScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(widget.furniture.name,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold)),
+            Text(
+              widget.furniture.name,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 4),
-            Text('Color: ${widget.selectedColor}',
-                style: const TextStyle(color: Colors.white70, fontSize: 14)),
+            Text(
+              'Color: ${widget.selectedColor}',
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
+            ),
             if (_arPlaced)
               const Padding(
                 padding: EdgeInsets.only(top: 12),

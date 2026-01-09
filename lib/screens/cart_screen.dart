@@ -148,14 +148,14 @@ class CartScreen extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Text(
-                                  '\$${(item.furniture.price * item.quantity).toStringAsFixed(2)}',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppTheme.primaryBlue,
-                                  ),
-                                ),
+                                // Text(
+                                //   '\$${(item.furniture.price * item.quantity).toStringAsFixed(2)}',
+                                //   style: const TextStyle(
+                                //     fontSize: 16,
+                                //     fontWeight: FontWeight.bold,
+                                //     color: AppTheme.primaryBlue,
+                                //   ),
+                                // ),
                                 const SizedBox(height: 8),
                                 IconButton(
                                   icon: const Icon(Icons.delete_outline),
@@ -199,10 +199,10 @@ class CartScreen extends StatelessWidget {
                           'Subtotal',
                           style: TextStyle(fontSize: 16),
                         ),
-                        Text(
-                          '\$${cart.totalPrice.toStringAsFixed(2)}',
-                          style: const TextStyle(fontSize: 16),
-                        ),
+                        // Text(
+                        //   '\$${cart.totalPrice.toStringAsFixed(2)}',
+                        //   style: const TextStyle(fontSize: 16),
+                        // ),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -216,14 +216,14 @@ class CartScreen extends StatelessWidget {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Text(
-                          '\$${cart.totalPrice.toStringAsFixed(2)}',
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.primaryBlue,
-                          ),
-                        ),
+                        // Text(
+                        //   '\$${cart.totalPrice.toStringAsFixed(2)}',
+                        //   style: const TextStyle(
+                        //     fontSize: 20,
+                        //     fontWeight: FontWeight.bold,
+                        //     color: AppTheme.primaryBlue,
+                        //   ),
+                        // ),
                       ],
                     ),
                     const SizedBox(height: 16),

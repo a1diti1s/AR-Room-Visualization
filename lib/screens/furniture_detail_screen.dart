@@ -89,14 +89,14 @@ class _FurnitureDetailScreenState extends State<FurnitureDetailScreen> {
                           ),
                         ),
                       ),
-                      Text(
-                        '\$${widget.furniture.price.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.primaryBlue,
-                        ),
-                      ),
+                      // Text(
+                      //   '\$${widget.furniture.price.toStringAsFixed(2)}',
+                      //   style: const TextStyle(
+                      //     fontSize: 24,
+                      //     fontWeight: FontWeight.bold,
+                      //     color: AppTheme.primaryBlue,
+                      //   ),
+                      // ),
                     ],
                   ),
                   const SizedBox(height: 8),

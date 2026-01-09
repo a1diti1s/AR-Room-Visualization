@@ -99,14 +99,14 @@ class FurnitureCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        '\$${furniture.price.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.primaryBlue,
-                        ),
-                      ),
+                      // Text(
+                      //   '\$${furniture.price.toStringAsFixed(2)}',
+                      //   style: const TextStyle(
+                      //     fontSize: 16,
+                      //     fontWeight: FontWeight.bold,
+                      //     color: AppTheme.primaryBlue,
+                      //   ),
+                      // ),
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(

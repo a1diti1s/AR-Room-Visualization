@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   camera: ^0.10.5+5
+  # model_viewer_plus: ^1.7.2
 
   
   # State Management
